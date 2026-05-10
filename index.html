@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beautiful and responsive contact and to-do list web application">
+    <title>Responsive Contact & To-Do Web Application</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar container">
+            <div class="logo">
+                <i class="fa-solid fa-layer-group logo-icon"></i> 
+                <span>TaskFlow</span>
+            </div>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#todo" class="nav-link">To-Do List</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <!-- Dark/Light Mode Toggle -->
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <h1>Organize Your Day, <span class="highlight">Beautifully</span></h1>
+                <p>A simple, responsive web application combining a powerful task manager with an elegant contact form.</p>
+                <div class="hero-buttons">
+                    <a href="#todo" class="btn btn-primary">Try To-Do List</a>
+                    <a href="#contact" class="btn btn-outline">Contact Us</a>
+                </div>
+            </div>
+            <div class="hero-bg-shape"></div>
+        </section>
+
+        <section id="todo" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-list-check icon-primary"></i> Task Manager</h2>
+                    <p>Keep track of your daily goals and stay productive.</p>
+                </div>
+                
+                <div class="card todo-card">
+                    <div class="todo-header">
+                        <div class="task-stats">
+                            <div class="stat-badge">
+                                <i class="fa-solid fa-chart-simple"></i>
+                                <span>Total: <strong id="total-tasks">0</strong></span>
+                            </div>
+                            <div class="stat-badge success">
+                                <i class="fa-solid fa-check-double"></i>
+                                <span>Done: <strong id="completed-tasks">0</strong></span>
+                            </div>
+                        </div>
+                        <button id="clear-all-btn" class="btn btn-danger btn-sm">
+                            <i class="fa-solid fa-trash-can"></i> Clear All
+                        </button>
+                    </div>
+                    
+                    <form id="todo-form" class="todo-form">
+                        <div class="input-group">
+                            <input type="text" id="task-input" placeholder="What needs to be done?" autocomplete="off">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-solid fa-plus"></i> Add Task
+                            </button>
+                        </div>
+                        <span class="error-msg" id="task-error"></span>
+                    </form>
+
+                    <div class="task-container">
+                        <ul id="task-list" class="task-list">
+                           
+                        </ul>
+                        <div id="empty-state" class="empty-state">
+                            <i class="fa-regular fa-clipboard"></i>
+                            <p>No tasks yet. Add one above!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="gallery" class="section bg-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-images icon-primary"></i> Inspiration Gallery</h2>
+                    <p>Beautiful workspaces to inspire your productivity.</p>
+                </div>
+                
+                <div class="gallery-grid">
+                    <div class="gallery-item card">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Web Development Setup" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>Development</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item card">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" alt="Coding Monitor" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>Coding</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item card">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="Laptop on Desk" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>Workspace</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item card">
+                        <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?auto=format&fit=crop&w=600&q=80" alt="Creative Desk" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-paper-plane icon-primary"></i> Get in Touch</h2>
+                    <p>Have a question or feedback? We'd love to hear from you.</p>
+                </div>
+                
+                <div class="contact-wrapper">
+                    <div class="contact-info card">
+                        <h3>Contact Information</h3>
+                        <p>Fill up the form and our team will get back to you within 24 hours.</p>
+                        
+                        <div class="info-list">
+                            <div class="info-item">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>+1 (555) 123-4567</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>hello@taskflow.com</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>123 Innovation Drive, Tech City</span>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links-circle">
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Card -->
+                    <div class="contact-form-container card">
+                        <form id="contact-form" class="form-grid" novalidate>
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-regular fa-user"></i>
+                                    <input type="text" id="fullName" placeholder="John Doe">
+                                </div>
+                                <span class="error-msg" id="name-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <input type="email" id="email" placeholder="john@example.com">
+                                </div>
+                                <span class="error-msg" id="email-error"></span>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="phone">Phone Number</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <input type="tel" id="phone" placeholder="1234567890">
+                                </div>
+                                <span class="error-msg" id="phone-error"></span>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="message">Your Message</label>
+                                <textarea id="message" rows="4" placeholder="How can we help you today?"></textarea>
+                                <span class="error-msg" id="message-error"></span>
+                            </div>
+                            <div class="form-group full-width">
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    Send Message <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <i class="fa-solid fa-layer-group"></i> TaskFlow
+            </div>
+            <p>&copy; <span id="current-year"></span> TaskFlow Web Application. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
